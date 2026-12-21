@@ -149,3 +149,44 @@ label.check input{width:auto;margin-top:4px}
 .activity{list-style:none;padding:0;margin:14px 0 0;font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .activity li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
 .activity b{color:var(--fg);font-weight:600}
+
+
+/* ---------- editor polish (v2) ---------- */
+.controls{padding:20px 24px 72px}
+.controls h2{font-size:1rem;font-weight:600;letter-spacing:-.005em}
+
+/* banners: one quiet style instead of loud yellow boxes */
+.draft-note{background:#fff;border:1px solid var(--line);border-left:3px solid #d9a441;border-radius:8px;padding:8px 12px;font-size:.82rem;line-height:1.45;color:var(--muted);margin-bottom:8px}
+.draft-note b{color:var(--fg)}
+
+/* slider: calm, no rainbow */
+.dial-block{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dial-block:last-of-type{border-bottom:0}
+.dial-fill,.dial.on-pro .dial-fill{background:var(--fg)}
+.dial-thumb,.dial.on-pro .dial-thumb{background:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.dial-stop.pro .dot{background:#fff;border-color:#bdb9ab;box-shadow:none}
+.dial-track{background:#dedbd1}
+.dial-stop .lbl{font-size:.74rem}
+
+/* upload box: compact, friendlier */
+.drop{border:1.5px dashed #c9c5b8;border-radius:10px;padding:20px 16px;background:#fff;margin-top:4px}
+.drop p{font-size:.95rem}
+.drop small{font-size:.8rem}
+
+/* collections row */
+.collections{margin:22px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
+.collections h2{margin:0 4px 0 0}
+
+/* cards */
+.work{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s}
+.work:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.work .body{padding:12px}
+
+/* top bar + tabs */
+.bar{box-shadow:0 1px 0 var(--line);border-bottom:0}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--fg)}
+.pub-track{background:#cfccc0}
+
+/* preview pane */
+.live-stage{padding:18px}
+.live-frame{box-shadow:0 8px 30px rgba(0,0,0,.12)}
