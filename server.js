@@ -49,6 +49,7 @@ const CODE_TTL = { verify: 24 * 3600e3, reset: 20 * 60e3 };
 const CODE_MAX_TRIES = 5;
 const TEMPLATES = ['gallery', 'grid', 'editorial', 'studio', 'carousel', 'spotlight'];
 const THEMES = ['chalk', 'ink', 'sage', 'midnight'];
+const FONTS = ['default', 'modern', 'editorial', 'classic', 'mono']; // 'default' keeps the palette's own type pairing
 const LIMITS = { works: 200, imagesPerWork: 12, collections: 20 };
 
 if (PRODUCTION && !process.env.SMTP_URL && process.env.MAIL_TRANSPORT !== 'log') {
@@ -166,6 +167,7 @@ try {
     addCol('users', 'recovery_hash', "TEXT NOT NULL DEFAULT ''"); // no longer used (recovery keys were replaced by email)
     addCol('users', 'email', "TEXT NOT NULL DEFAULT ''"); // verified sign-in email (private), lowercase
     addCol('users', 'pending_email', "TEXT NOT NULL DEFAULT ''"); // waiting for its confirmation code
+    addCol('users', 'font', "TEXT NOT NULL DEFAULT 'default'");
     if (addCol('users', 'published', 'INTEGER NOT NULL DEFAULT 0')) db.exec('UPDATE users SET published = 1'); // existing sites stay live
     addCol('works', 'collection_id', 'INTEGER REFERENCES collections(id) ON DELETE SET NULL');
     addCol('works', 'hidden', 'INTEGER NOT NULL DEFAULT 0');
@@ -465,6 +467,7 @@ const selfUser = (u) => ({
   bio: u.bio,
   template: u.template,
   theme: u.theme,
+  font: FONTS.includes(u.font) ? u.font : 'default',
   contactEmail: u.contact_email,
   website: u.website,
   instagram: u.instagram,
@@ -553,6 +556,7 @@ function renderPortfolio(user, collections, works, { draft = false } = {}) {
   const name = esc(rawName);
   const template = TEMPLATES.includes(user.template) ? user.template : 'gallery';
   const theme = THEMES.includes(user.theme) ? user.theme : 'chalk';
+  const font = FONTS.includes(user.font) ? user.font : 'default';
   const shown = works.filter((w) => w.images.length);
   const usedCollections = collections.filter((c) => shown.some((w) => w.collection_id === c.id));
   const pageUrl = `${PUBLIC_ORIGIN}/u/${encodeURIComponent(user.username)}`;
@@ -610,7 +614,7 @@ ${social}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/portfolio.css">
-</head><body class="tpl-${template} pal-${theme}">
+</head><body class="tpl-${template} pal-${theme} font-${font}">
 ${draft ? '<div class="draft-banner">Draft: only you can see this page. Publish it from the editor when you are ready.</div>' : ''}
 <div class="site">
 <header class="intro">
@@ -778,6 +782,7 @@ async function handleApi(req, res, url) {
       bio: b.bio !== undefined ? cleanText(b.bio, 600, 'Bio', { multiline: true }) : user.bio,
       template: b.template !== undefined ? b.template : user.template,
       theme: b.theme !== undefined ? b.theme : user.theme,
+      font: b.font !== undefined ? b.font : (user.font || 'default'),
       contact_email: b.contactEmail !== undefined ? cleanEmail(b.contactEmail, 'Contact email') : user.contact_email,
       website: b.website !== undefined ? cleanUrl(b.website) : user.website,
       instagram: b.instagram !== undefined ? cleanInstagram(b.instagram) : user.instagram,
@@ -789,9 +794,10 @@ async function handleApi(req, res, url) {
     }
     if (!TEMPLATES.includes(next.template)) throw new HttpError(400, 'Unknown template');
     if (!THEMES.includes(next.theme)) throw new HttpError(400, 'Unknown color palette');
+    if (!FONTS.includes(next.font)) throw new HttpError(400, 'Unknown font');
     db.prepare(
-      'UPDATE users SET display_name=?, display_key=?, bio=?, template=?, theme=?, contact_email=?, website=?, instagram=?, published=? WHERE id=?'
-    ).run(next.display_name, next.display_key, next.bio, next.template, next.theme, next.contact_email, next.website, next.instagram, next.published, user.id);
+      'UPDATE users SET display_name=?, display_key=?, bio=?, template=?, theme=?, font=?, contact_email=?, website=?, instagram=?, published=? WHERE id=?'
+    ).run(next.display_name, next.display_key, next.bio, next.template, next.theme, next.font, next.contact_email, next.website, next.instagram, next.published, user.id);
     if (next.published !== user.published) audit(user.id, next.published ? 'published' : 'unpublished', req);
     return json(req, res, 200, { ok: true, user: selfUser({ ...user, ...next }) });
   }

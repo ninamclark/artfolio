@@ -11,6 +11,14 @@
 .pal-midnight{--bg:#101a30;--fg:#eeebe3;--muted:#9aa5bd;--card:#18264a;--accent:#e2b867;--on-accent:#101a30;--line:#2b3b66;
   --radius:6px;--shadow:0 8px 24px rgba(0,0,0,.35);--border:1px solid var(--line);--head:var(--serif);--body:var(--sans);--head-weight:400}
 
+/* ---------- type options (.font-*): override the palette's own pairing; 'default' leaves it alone ---------- */
+.font-modern{--head:var(--sans);--body:var(--sans)}
+.font-editorial{--head:var(--serif);--body:var(--sans)}
+.font-classic{--head:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;--body:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif}
+.font-mono{--head:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--body:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.font-mono h1,.font-mono h2{letter-spacing:0}
+.font-mono{font-size:.94em}
+
 /* ---------- base ---------- */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:'kern','liga','calt'}

@@ -298,6 +298,14 @@ const PALETTES = [
   { value: 'midnight', label: 'Midnight', colors: ['#101a30', '#e2b867'] },
 ];
 
+const FONTS = [
+  { value: 'default', label: 'Auto', desc: "Uses the type that goes with your colors." },
+  { value: 'modern', label: 'Modern', desc: 'Clean and neutral sans-serif, in Inter.' },
+  { value: 'editorial', label: 'Editorial', desc: 'Expressive serif headlines in Fraunces, with clean body text.' },
+  { value: 'classic', label: 'Classic', desc: 'Traditional book serif, like a gallery wall label.' },
+  { value: 'mono', label: 'Mono', desc: 'Typewriter style, for a sketchbook or zine feel.' },
+];
+
 // A single bar with one dot per option. Click a dot, drag the knob, or use the arrow keys.
 function makeDial(root, items, value, onPick) {
   root.replaceChildren();
@@ -369,6 +377,15 @@ function buildDials() {
     $('#color-name').textContent = it.label;
     lookChanged({ theme: it.value });
   });
+  const showFont = (it) => {
+    $('#font-name').textContent = it.label;
+    $('#font-desc').textContent = it.desc;
+  };
+  makeDial($('#font-dial'), FONTS, state.user.font || 'default', (it) => {
+    showFont(it);
+    lookChanged({ font: it.value });
+  });
+  showFont(FONTS.find((f) => f.value === (state.user.font || 'default')) || FONTS[0]);
   showLayout(LAYOUTS.find((l) => l.value === state.user.template) || LAYOUTS[0]);
   $('#color-name').textContent = (PALETTES.find((p) => p.value === state.user.theme) || PALETTES[0]).label;
 }
@@ -393,6 +410,7 @@ function lookChanged(patch) {
         const me = await api('GET', '/api/me');
         state.user.template = me.user.template;
         state.user.theme = me.user.theme;
+        state.user.font = me.user.font;
         buildDials();
         if (!applyLookToPreview()) reloadPreview();
       } catch {
@@ -405,7 +423,7 @@ function applyLookToPreview() {
   try {
     const w = $('#preview').contentWindow;
     if (w && w.Artfolio) {
-      w.Artfolio.setLook(state.user.template, state.user.theme);
+      w.Artfolio.setLook(state.user.template, state.user.theme, state.user.font || 'default');
       return true;
     }
   } catch {

@@ -1,12 +1,13 @@
 'use strict';
 // Public portfolio behavior: collection filters, lightbox, and the two animated layouts (3D carousel, spotlight).
 // Everything is read from the server-rendered (already escaped) DOM and written back via textContent.
-// window.Artfolio.setLook(template, theme) switches layout/colors in place; the editor's live preview uses it.
+// window.Artfolio.setLook(template, theme, font) switches layout/colors/type in place; the editor's live preview uses it.
 (function () {
   const body = document.body;
   body.classList.add('fx'); // animated states only apply once JS is running
   const TEMPLATES = ['gallery', 'grid', 'editorial', 'studio', 'carousel', 'spotlight'];
   const THEMES = ['chalk', 'ink', 'sage', 'midnight'];
+  const FONTS = ['default', 'modern', 'editorial', 'classic', 'mono'];
   const BIG_IMAGES = new Set(['editorial', 'carousel', 'spotlight']);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const works = [...document.querySelectorAll('.work')];
@@ -33,7 +34,7 @@
     if (t === 'carousel') teardown = initCarousel();
     else if (t === 'spotlight') teardown = initSpotlight();
   }
-  function setLook(template, theme) {
+  function setLook(template, theme, font) {
     if (TEMPLATES.includes(template)) {
       TEMPLATES.forEach((t) => body.classList.remove('tpl-' + t));
       body.classList.add('tpl-' + template);
@@ -41,6 +42,10 @@
     if (THEMES.includes(theme)) {
       THEMES.forEach((t) => body.classList.remove('pal-' + t));
       body.classList.add('pal-' + theme);
+    }
+    if (FONTS.includes(font)) {
+      FONTS.forEach((f) => body.classList.remove('font-' + f));
+      body.classList.add('font-' + font);
     }
     layout();
   }
