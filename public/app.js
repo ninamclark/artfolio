@@ -202,10 +202,21 @@ window.addEventListener('hashchange', async () => {
   }
 });
 
+function renderHome() {
+  $('#auth-form').hidden = true;
+  $('#recover-form').hidden = true;
+  const cta = $('#cta-start');
+  cta.textContent = 'Open your editor';
+  cta.setAttribute('href', '/');
+}
+
 function show() {
   const authed = !!state.user;
-  $('#auth').hidden = authed;
-  $('#app').hidden = !authed;
+  // Logged-in people can still look at the home page via the Artfolio logo (/?home).
+  const viewHome = authed && new URLSearchParams(location.search).has('home');
+  $('#auth').hidden = authed && !viewHome;
+  $('#app').hidden = !authed || viewHome;
+  if (viewHome) return renderHome();
   if (!authed) return renderAuthMode();
   const link = `${location.origin}/u/${state.user.username}`;
   $('#view-link').href = `/u/${state.user.username}`;

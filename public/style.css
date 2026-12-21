@@ -232,3 +232,5 @@ html{scroll-behavior:smooth}
 .auth-card button.primary{background:var(--fg);border-color:var(--fg);border-radius:999px;font-weight:600}
 .auth-card button.primary:hover:not(:disabled){background:#000}
 .eyebrow{color:var(--muted)}
+
+a.brand{color:inherit;text-decoration:none}
